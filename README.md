@@ -8,6 +8,7 @@
 - **General configs**: [boards/shields/toucan/toucan_left.conf](boards/shields/toucan/toucan_left.conf) and [boards/shields/toucan/toucan_right.conf](boards/shields/toucan/toucan_right.conf)
 - **Swipe shortcuts**: the `swipe_button_mapper` node in [boards/shields/toucan/toucan.dtsi](boards/shields/toucan/toucan.dtsi)
 - **Invert scroll / trackpad settings**: the `tps43_trackpad` node in [boards/shields/toucan/toucan_right.overlay](boards/shields/toucan/toucan_right.overlay)
+- **Touch-activated mouse layer**: [config/toucan.keymap](config/toucan.keymap) maps trackpad contact (`INPUT_BTN_TOUCH`) to `&mo MOUSE`. The `MOUSE` layer stays active while any finger touches the trackpad and releases when all fingers lift. N/M/comma provide left/middle/right click, and the Space thumb key provides left click; all other keys pass through to the underlying layer. Change `bindings = <&mo MOUSE>` to choose a different layer.
 
 # License
 

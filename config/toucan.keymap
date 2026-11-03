@@ -4,6 +4,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/input/input-event-codes.h>
 
 #define DEFAULT 0
 #define MAC   1
@@ -12,13 +13,29 @@
 #define MC_RAISE 4
 #define OSL   5
 #define GAME  6
+#define MOUSE 7
 #define HYP_MAC LC(LA(LGUI))
 
 &mt {
     tapping-term-ms = <150>;
 };
 
+// Handle finger contact before the existing movement and gesture processors.
+&trackpad_listener {
+    input-processors = <&trackpad_touch_layer>, <&zip_xy_scaler 100 100>,
+                       <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&swipe_button_mapper>;
+};
+
 / {
+        input_processors {
+                trackpad_touch_layer: trackpad_touch_layer {
+                        compatible = "zmk,input-processor-behaviors";
+                        #input-processor-cells = <0>;
+                        codes = <INPUT_BTN_TOUCH>;
+                        bindings = <&mo MOUSE>;
+                };
+        };
+
         macros {
                 // Parameters: Bluetooth profile (zero-based), target base layer.
                 bt_layer: bt_layer {
@@ -156,6 +173,21 @@
   &kp LSHFT    &kp LCTRL    &mt G Y      &kp X        &kp C        &kp V           &none       &none        &none      &none       &none        &none
 //|-----------+------------+------------+------------+------------+--------|      |-----------+------------+----------+-----------+------------+----------|
                                          &kp N3       &kp N4       &kp SPACE       &kp ESC     &none        &tog GAME
+                                      //`----------------------------------'      `-----------------------------------'
+                        >;
+                };
+                mouse_layer {
+                        display-name = "MOUSE";
+                        // Preserve the underlying layer except for the existing mouse-button positions.
+                        bindings = <
+//,------------------------------------------------------------------------.      ,-----------------------------------------------------------------------.
+  &trans       &trans       &trans       &trans       &trans       &trans         &mkp RCLK   &trans       &trans     &trans      &trans       &trans
+//|-----------+------------+------------+------------+------------+--------|      |-----------+------------+----------+-----------+------------+----------|
+  &trans       &trans       &trans       &trans       &trans       &trans         &mkp MCLK   &trans       &trans     &trans      &trans       &trans
+//|-----------+------------+------------+------------+------------+--------|      |-----------+------------+----------+-----------+------------+----------|
+  &trans       &trans       &trans       &trans       &trans       &trans         &mkp LCLK   &mkp MCLK    &mkp RCLK  &trans      &trans       &trans
+//|-----------+------------+------------+------------+------------+--------|      |-----------+------------+----------+-----------+------------+----------|
+                                         &trans       &trans       &trans          &mkp LCLK  &trans       &trans
                                       //`----------------------------------'      `-----------------------------------'
                         >;
                 };
