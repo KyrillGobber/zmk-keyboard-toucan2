@@ -114,7 +114,7 @@
   &kp LCTRL    &kp F1       &kp F2       &kp F3       &kp F4       &kp F5          &kp F6      &kp F7       &kp F8     &kp F9      &kp F10      &kp F11
 //|-----------+------------+------------+------------+------------+--------|      |-----------+------------+----------+-----------+------------+----------|
 // Bluetooth slots 1-5: slot 3 (profile 2) uses MAC; the others use MAIN.
-  &none &bt_layer 0 DEFAULT &bt_layer 1 DEFAULT &bt_layer 2 MAC &bt_layer 3 DEFAULT &bt_layer 4 DEFAULT    &mkp LCLK   &mkp MCLK    &mkp RCLK  &none       &bt BT_CLR   &kp F12
+  &none &bt_layer 0 DEFAULT &bt_layer 1 DEFAULT &bt_layer 2 MAC &bt_layer 3 DEFAULT &bt_layer 4 DEFAULT    &mkp LCLK   &mkp MCLK    &mkp RCLK  &bt BT_CLR_ALL &bt BT_CLR   &kp F12
 //|-----------+------------+------------+------------+------------+--------|      |-----------+------------+----------+-----------+------------+----------|
                           	             &none        &none        &none           &mkp LCLK   &tog MAC &tog GAME
                                       //`----------------------------------'      `-----------------------------------'
